@@ -113,7 +113,7 @@ const countries = new Set(countryCodes.split(" "));
 
 export function stripeParameters(order: ReturnType<typeof validateCheckout>, origin: string) {
   const p = new URLSearchParams({ mode: "payment", customer_email: order.details.email,
-    success_url: `${origin}/cart?checkout=returned`, cancel_url: `${origin}/cart?checkout=cancelled` });
+    success_url: `${origin}/checkout/confirmation?session_id={CHECKOUT_SESSION_ID}`, cancel_url: `${origin}/cart?checkout=cancelled` });
   order.items.forEach((item, index) => {
     const prefix = `line_items[${index}]`;
     p.set(`${prefix}[quantity]`, String(item.quantity));
@@ -137,5 +137,6 @@ export function stripeParameters(order: ReturnType<typeof validateCheckout>, ori
     p.set(`${prefix}[items]`, order.items.map(item => `${item.size} x ${item.quantity}`).join(", "));
     p.set(`${prefix}[total_cents]`, String(order.total));
   }
+  p.set("metadata[source]", "wavedo_storefront");
   return p;
 }

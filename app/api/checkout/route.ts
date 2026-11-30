@@ -1,6 +1,8 @@
 import { createHash } from "node:crypto";
 import { stripeParameters, validateCheckout } from "@/lib/checkout";
 
+import { confirmationPath, isCheckoutSessionId, receiptCookieName, receiptProof } from "@/lib/checkout-receipt-access";
+
 export const runtime = "nodejs";
 const json = (body: unknown, status = 200) => Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
 export async function POST(request: Request) {
@@ -31,7 +33,12 @@ export async function POST(request: Request) {
     const session = await response.json();
     const url = new URL(session.url);
     if (url.protocol !== "https:" || url.hostname !== "checkout.stripe.com" || url.username || url.password) throw new Error("Invalid checkout URL");
-    return json({ url: url.href });
+    const result = json({ url: url.href });
+    if (isCheckoutSessionId(session.id)) {
+      const secure = origin.startsWith("https:") ? "; Secure" : "";
+      result.headers.append("Set-Cookie", `${receiptCookieName(session.id)}=${receiptProof(session.id, key)}; Path=${confirmationPath}; HttpOnly; SameSite=Lax; Max-Age=604800${secure}`);
+    }
+    return result;
   } catch {
     return json({ message: "Could not open payment checkout. Your cart is saved; please try again." }, 502);
   }
