@@ -31,7 +31,7 @@ response=await POST(request());
 assert.equal(response.status,200);
 const params=new URLSearchParams(calls[0].options.body);
 assert.equal(params.get('line_items[0][quantity]'),'2');
-assert.equal(params.get('line_items[1][price_data][product_data][name]'),'Wavedo 520 · Jet Black · XL');
+assert.equal(params.get('line_items[1][price_data][product_data][name]'),'WAVEDO 520 · Jet Black · XL');
 assert.equal(params.get('line_items[0][price_data][unit_amount]'),'7999');
 assert.equal(params.get('shipping_options[0][shipping_rate_data][fixed_amount][amount]'),'0');
 assert.equal(params.get('payment_intent_data[shipping][address][line1]'),'123 Main St');

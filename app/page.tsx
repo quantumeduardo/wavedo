@@ -27,7 +27,7 @@ export default function Home() {
               consistency fades, and the plan becomes one more thing to manage.
             </p>
             <p>
-              Wavēdo is for people who are tired of feeling inconsistent,
+              WAVEDO is for people who are tired of feeling inconsistent,
               overwhelmed, or stuck despite putting in real effort.
             </p>
           </div>
@@ -39,7 +39,7 @@ export default function Home() {
         <div className="mx-auto max-w-7xl">
           <div className="max-w-3xl">
             <p className="text-xs font-semibold uppercase tracking-[0.24em] text-champagne sm:tracking-[0.34em]">
-              The Wavēdo System
+              The WAVEDO System
             </p>
             <h2 className="mt-5 font-display text-3xl leading-tight sm:text-5xl">
               A structured coaching system for strength, nourishment, recovery,
@@ -71,7 +71,7 @@ export default function Home() {
       <footer className="bg-ink px-4 py-10 text-bone sm:px-8">
         <div className="mx-auto flex max-w-7xl flex-col gap-6 border-t border-champagne/16 pt-8 md:flex-row md:items-center md:justify-between">
           <div>
-            <p className="text-lg font-semibold tracking-[0.24em] sm:tracking-[0.3em]">WAVĒDO</p>
+            <p className="text-lg font-semibold tracking-[0.24em] sm:tracking-[0.3em]">WAVEDO</p>
             <p className="mt-2 text-sm text-bone/50">Harness the Wave Within</p>
           </div>
           <nav className="flex flex-wrap gap-x-5 gap-y-3 text-xs font-semibold uppercase tracking-[0.16em] text-bone/54 sm:gap-6 sm:tracking-[0.24em]">

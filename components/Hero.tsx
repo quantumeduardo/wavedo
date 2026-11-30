@@ -24,7 +24,7 @@ export function Hero() {
       {/* Edit the navigation labels and section anchors here. */}
       <header className="relative z-10 mx-auto flex w-full max-w-7xl items-center justify-between gap-4 px-4 py-6 sm:px-8 sm:py-7">
         <a href="#" className="text-lg font-semibold tracking-[0.24em] text-white sm:text-xl sm:tracking-[0.32em]">
-          WAVĒDO
+          WAVEDO
         </a>
         <nav className="hidden items-center gap-8 text-xs font-medium uppercase tracking-[0.28em] text-white/68 md:flex">
           {navLinks.map((link) => (

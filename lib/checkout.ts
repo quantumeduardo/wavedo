@@ -37,7 +37,7 @@ export function stripeParameters(order: ReturnType<typeof validateCheckout>, ori
     p.set(`${prefix}[quantity]`, String(item.quantity));
     p.set(`${prefix}[price_data][currency]`, "usd");
     p.set(`${prefix}[price_data][unit_amount]`, String(unitAmount));
-    p.set(`${prefix}[price_data][product_data][name]`, `Wavedo 520 · Jet Black · ${item.size}`);
+    p.set(`${prefix}[price_data][product_data][name]`, `WAVEDO 520 · Jet Black · ${item.size}`);
     p.set(`${prefix}[price_data][product_data][metadata][size]`, item.size);
   });
   const rate = "shipping_options[0][shipping_rate_data]";

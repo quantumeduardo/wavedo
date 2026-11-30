@@ -5,7 +5,7 @@ import { FormEvent, useEffect, useRef, useState } from "react";
 import { CartItem, readCart, saveCart } from "@/lib/cart-storage";
 import { cartSizes as sizes, maxQuantity, totals, unitAmount } from "@/lib/checkout";
 const product = {
-  name: "Wavedo 520",
+  name: "WAVEDO 520",
   price: unitAmount / 100,
   image: "/images/wavedo-hoodie-jet-black-front.png",
   color: "Jet Black",
@@ -146,7 +146,7 @@ export function Cart({ initialSize }: CartProps) {
             <div className="relative min-h-[260px] overflow-hidden bg-black sm:min-h-[360px]">
               <Image
                 src={product.image}
-                alt="Wavedo 520"
+                alt="WAVEDO 520"
                 fill
                 unoptimized
                 className="object-contain"

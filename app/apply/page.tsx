@@ -2,8 +2,8 @@ import Link from "next/link";
 import { IntakeForm } from "@/components/IntakeForm";
 
 export const metadata = {
-  title: "Apply | Wavēdo Intake",
-  description: "Submit your Wavēdo coaching evaluation intake.",
+  title: "Apply | WAVEDO Intake",
+  description: "Submit your WAVEDO coaching evaluation intake.",
 };
 
 export default function ApplyPage() {
@@ -12,7 +12,7 @@ export default function ApplyPage() {
       <div className="mx-auto max-w-5xl">
         <header className="flex items-center justify-between gap-6 border-b border-champagne/20 pb-8">
           <Link href="/" className="text-xl font-semibold tracking-[0.3em] text-bone">
-            WAVĒDO
+            WAVEDO
           </Link>
           <Link
             href="/"
@@ -32,7 +32,7 @@ export default function ApplyPage() {
             </h1>
             <p className="mt-7 text-base leading-8 text-bone/64">
               Choose your top training interests first, then share the essentials.
-              This creates the baseline for your Wavēdo coaching path without a
+              This creates the baseline for your WAVEDO coaching path without a
               long written application.
             </p>
           </div>

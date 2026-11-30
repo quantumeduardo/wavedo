@@ -220,7 +220,7 @@ export function QuestionnaireForm() {
         },
         body: JSON.stringify({
           type: "questionnaire",
-          subject: "New Wavēdo Coaching Questionnaire",
+          subject: "New WAVEDO Coaching Questionnaire",
           fields,
         }),
       });

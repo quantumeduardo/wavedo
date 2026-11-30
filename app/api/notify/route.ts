@@ -27,7 +27,7 @@ function escapeHtml(value: unknown) {
 function formatHtml(fields: NotificationPayload["fields"] = {}) {
   return `
     <div style="font-family: Arial, sans-serif; color: #111;">
-      <h1 style="font-size: 20px;">Wavēdo Notification</h1>
+      <h1 style="font-size: 20px;">WAVEDO Notification</h1>
       <table style="border-collapse: collapse; width: 100%;">
         ${Object.entries(fields)
           .map(
@@ -97,7 +97,7 @@ export async function POST(request: Request) {
   }
 
   const fields = payload.fields;
-  const subject = payload.subject ?? `Wavēdo ${payload.type ?? "notification"}`;
+  const subject = payload.subject ?? `WAVEDO ${payload.type ?? "notification"}`;
   const { apiKey: resendApiKey, to: notificationTo, from: notificationFrom, issues } = validateNotificationConfig(process.env);
   const configurationError = () => NextResponse.json({
     delivered: false,
@@ -106,7 +106,7 @@ export async function POST(request: Request) {
   }, { status: 503 });
 
   if (issues.length) {
-    console.error("Wavēdo notification configuration invalid", { issues });
+    console.error("WAVEDO notification configuration invalid", { issues });
     return configurationError();
   }
 
@@ -129,7 +129,7 @@ export async function POST(request: Request) {
       }),
     });
   } catch {
-    console.error("Wavēdo notification request failed");
+    console.error("WAVEDO notification request failed");
 
     return NextResponse.json(
       {
@@ -141,7 +141,7 @@ export async function POST(request: Request) {
   }
 
   if (!response.ok) {
-    console.error("Resend rejected Wavēdo notification", { status: response.status });
+    console.error("Resend rejected WAVEDO notification", { status: response.status });
     if ([400, 401, 403, 422].includes(response.status)) return configurationError();
     return NextResponse.json({ delivered: false, message: "The email service is temporarily unavailable. Please try again later." }, { status: 502 });
   }
@@ -169,11 +169,11 @@ export async function POST(request: Request) {
 
       confirmationDelivered = confirmationResponse.ok;
       if (!confirmationResponse.ok) {
-        console.error("Resend rejected Wavēdo confirmation", { status: confirmationResponse.status });
+        console.error("Resend rejected WAVEDO confirmation", { status: confirmationResponse.status });
       }
     } catch {
       // The coach notification already succeeded; do not encourage a duplicate submission.
-      console.error("Wavēdo confirmation request failed");
+      console.error("WAVEDO confirmation request failed");
     }
   }
 

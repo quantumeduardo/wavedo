@@ -91,7 +91,7 @@ export function IntakeForm() {
         },
         body: JSON.stringify({
           type: "intake",
-          subject: "New Wavēdo Intake Evaluation",
+          subject: "New WAVEDO Intake Evaluation",
           fields,
         }),
       });

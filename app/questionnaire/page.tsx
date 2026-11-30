@@ -2,8 +2,8 @@ import Link from "next/link";
 import { QuestionnaireForm } from "@/components/QuestionnaireForm";
 
 export const metadata = {
-  title: "Questionnaire | Wavēdo Coaching",
-  description: "Complete the Wavēdo coaching questionnaire.",
+  title: "Questionnaire | WAVEDO Coaching",
+  description: "Complete the WAVEDO coaching questionnaire.",
 };
 
 export default function QuestionnairePage() {
@@ -12,7 +12,7 @@ export default function QuestionnairePage() {
       <div className="mx-auto max-w-6xl">
         <header className="flex items-center justify-between gap-6 border-b border-champagne/20 pb-8">
           <Link href="/" className="text-xl font-semibold tracking-[0.3em] text-bone">
-            WAVĒDO
+            WAVEDO
           </Link>
           <Link
             href="/"
