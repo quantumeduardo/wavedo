@@ -9,15 +9,18 @@
     "lint": "next lint",
     "check:notifications": "node scripts/check-notification-env.mjs",
     "test:notifications": "node scripts/test-notifications.mjs",
-    "test:checkout": "node scripts/test-checkout.mjs"
+    "test:checkout": "node scripts/test-checkout.mjs",
+    "db:migrate": "node scripts/migrate-db.mjs"
   },
   "dependencies": {
     "next": "16.4.6",
+    "pg": "^8.23.1",
     "react": "^19.2.5",
     "react-dom": "^19.2.5"
   },
   "devDependencies": {
     "@types/node": "^25.6.0",
+    "@types/pg": "^8.23.1",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
     "eslint": "^9.39.4",

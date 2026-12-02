@@ -34,3 +34,23 @@ Without a valid key the endpoint returns HTTP 503 with `setupRequired: true` and
 Run `npm run test:checkout`, `npm run test:notifications`, `npx tsc --noEmit`, and `npm run build`. The checkout tests mock Stripe and cover multi-size payloads, authoritative totals, invalid inputs, missing configuration, retries, and provider failures. For manual verification, add multiple sizes, adjust/remove quantities, reload the cart, fill shipping, and continue with the key unset to see the preview. With a test key, inspect line items and total in Checkout, cancel and verify the cart remains, then complete a test payment and verify the shipping address on its PaymentIntent in Stripe. Do not use a live card for this check.
 
 Returning from Stripe is not treated as proof of payment and does not clear the cart or send an order email. Use Stripe's payment status/receipt for manual fulfillment. Automated fulfillment, durable orders, and cart clearing require a verified payment webhook and order storage, which this repository does not yet have. Deploy behind HTTPS and configure deployment-level rate limits for the public session endpoint.
+
+## PostgreSQL
+
+Use a separate PostgreSQL database or branch for development and testing. Set the server-only `DATABASE_URL` in `.env.local` to its connection URL. For a hosted database, use the provider's TLS settings and a connection that permits schema changes. Run:
+
+```sh
+npm run db:migrate
+```
+
+The command creates the shop tables and records applied migrations. You can rerun it safely. It loads local Next.js environment files, and an explicitly set `DATABASE_URL` takes precedence. Verify the target before running against production. Apply future schema changes by adding numbered SQL files to `db/migrations/`.
+
+The initial schema stores paid orders, line items, fulfillment status, tracking numbers, and hoodie stock by size. Each size starts at zero until actual stock is recorded. Unique Stripe IDs prevent duplicate order rows. The hosted Stripe receipt remains the source for shipping and contact details. Checkout does not yet write orders or enforce these stock counts. Connect a verified Stripe webhook before using the database as the fulfillment queue.
+
+### Record paid Stripe orders
+
+Apply the database migration to a separate test database before wiring up the Preview. In Vercel Preview, configure `DATABASE_URL` for that test database and keep `STRIPE_SECRET_KEY` set to a Stripe sandbox key. Deploy the webhook code to Preview and add a destination in the same Stripe sandbox for `https://<preview-host>/api/stripe/webhook`. Select `checkout.session.completed` and `checkout.session.async_payment_succeeded`. Stripe must be able to reach that URL without a Vercel login. Use a publicly reachable test endpoint or Stripe CLI forwarding for a local test.
+
+Set the destination's signing secret as `STRIPE_WEBHOOK_SECRET` for Preview, then redeploy. Use a stable Preview hostname or update the Stripe destination if the hostname changes. Complete a sandbox purchase, check for a 204 in Stripe's delivery history, and confirm the order and items exist in PostgreSQL. Resend that event and verify the order still appears once.
+
+For production, repeat with the production database, live Stripe key, and production webhook destination and signing secret. The webhook records paid orders and line items once. Inventory counts, fulfillment, and customer emails remain manual. Use Stripe to look up shipping and contact details.
