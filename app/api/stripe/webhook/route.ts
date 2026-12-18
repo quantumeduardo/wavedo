@@ -16,7 +16,8 @@ export async function POST(request: NextRequest) {
   if (!["checkout.session.completed", "checkout.session.async_payment_succeeded"].includes(event.type)) return NextResponse.json({ received: true });
   try {
     const session = await getStripe().checkout.sessions.retrieve((event.data.object as Stripe.Checkout.Session).id, { expand: ["payment_intent"] });
-    if (await recordPaidOrder(session)) await notifyPaidOrder(session);
+    const recorded = await recordPaidOrder(session);
+    if (recorded && process.env.VERCEL_ENV !== "preview") await notifyPaidOrder(session);
     return NextResponse.json({ received: true });
   } catch {
     console.error("Wavēdo paid order processing failed; Stripe will retry.");
